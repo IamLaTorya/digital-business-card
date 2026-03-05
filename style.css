@@ -1,0 +1,132 @@
+/*  BASIC RESET*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+/* GLOBAL TOKENS */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2ecc71;
+    --accent-color: #e74c3c;
+    --font-family: 'Trebuchet MS', sans-serif;
+}
+
+/* PAGE BACKGROUND*/
+body {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: rgb(12, 12, 12);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* allows scrolling */
+    min-height: 100vh;       /* allows content to grow */
+    padding: 1rem;
+}
+
+html, body{
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* CARD CONTAINER */
+.card {
+    background-color: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    width: 90%;
+    max-width: 380px;
+    /* min-width: 260px; */
+    overflow-wrap: break-word;
+    margin: 0 auto;
+}
+
+/* HEADER: IMAGE, NAME, TITLE*/
+.bio-image-card {
+    width: 175px;
+    height: 160px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.bio-image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+header h1 {
+    margin-top: 1rem;
+    font-size: 1.8rem;
+    font-family: var(--font-family);
+}
+
+header h3 {
+    margin-top: 0.25rem;
+    font-weight: 500;
+    color: #444;
+}
+
+/* ABOUT SECTION */
+.about {
+    margin: 1rem 0 1.5rem;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+/* CONTACT ICONS*/
+.contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+    gap: 20px;
+    justify-items: center;
+    align-items: center;
+}
+
+.contact p {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+}
+
+
+.contact img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    flex-shrink: 1;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover animation */
+.contact img:hover {
+    transform: scale(1.12);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+/*MOBILE RESPONSIVE LAYOUT*/
+@media screen and (max-width: 400px) {
+    .contact {
+        grid-template-columns: repeat(2, 1fr); /* switch to 2 columns on small screens */
+        gap: 14px;
+    }
+
+    .contact p {
+        width: 45%; /* two icons per row */
+        display: flex;
+        justify-content: center;
+    }
+    
+    .contact img{
+        width: 48px
+    }
+}
+
